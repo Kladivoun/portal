@@ -238,7 +238,7 @@
   <nav class="tiles" id="tiles" aria-label="Sekce portálu"></nav>
 
   <footer class="app-footer">
-    (c) 2026 KeCl v1.12
+    (c) 2026 KeCl v1.13
   </footer>
 
 </div>
@@ -248,12 +248,14 @@
      Přidání/úprava sekce = uprav toto pole.
        name  – popisek na dlaždici
        url   – cílový odkaz
-       img   – cesta k obrázku dlaždice (složka IMG/)               */
+       img   – cesta k obrázku dlaždice (složka IMG/)
+       pos   – (volitelné) výřez obrázku, který není čtvercový      */
   const SECTIONS = [
     { name: "Hry",            url: "https://kefa-hry.lovable.app/",           img: "IMG/Hry_skull_white_666.png" },
     { name: "Filmy",          url: "https://kefa-filmoteka.lovable.app",      img: "IMG/Filmoteka_skull_white_666.png" },
     { name: "Souhrny",        url: "https://kladivoun.github.io/summary/",    img: "IMG/Summarizator_skull_FINAL_666.png" },
     { name: "Knihy",          url: "https://kladivoun.github.io/ctenar/",     img: "IMG/Knihy_skull_white_666.png" },
+    { name: "Vstupenky",      url: "https://kladivoun.github.io/vstupenky/",  img: "IMG/Listky_skeleton_666.avif", pos: "50% 16%" },
     { name: "Koncerty",       url: "https://kladivoun.github.io/koncerty/",   img: "IMG/Koncerty_skull_white_666.png" },
     { name: "Předplatná",     url: "https://kladivoun.github.io/predplatna/", img: "IMG/Predplatna_skull_white_666.png" },
     { name: "Platby",         url: "",                                        img: "IMG/Platby_skull_666_white.png" },
@@ -280,6 +282,7 @@
       img.src = s.img;
       img.alt = s.name;
       img.loading = 'lazy';
+      if (s.pos) img.style.objectPosition = s.pos;   // výřez u obrázků na výšku
 
       const cap = document.createElement('span');
       cap.className = 'caption' + (s.smallCap ? ' caption--sm' : '');
