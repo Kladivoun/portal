@@ -1,0 +1,6 @@
+{
+  "name": "kefa-portal-counter",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

@@ -238,7 +238,7 @@
   <nav class="tiles" id="tiles" aria-label="Sekce portálu"></nav>
 
   <footer class="app-footer">
-    (c) 2026 KeCl v1.13
+    (c) 2026 KeCl v1.14<span id="visits" hidden></span>
   </footer>
 
 </div>
@@ -347,6 +347,27 @@
     render();
     // V Auto režimu přepočítej téma každou minutu (přechod den/noc u otevřené stránky).
     setInterval(() => { if (mode === 'auto') render(); }, 60000);
+  })();
+
+  /* === POČÍTADLO PŘÍSTUPŮ =================================
+     Číslo drží vlastní služba na Cloudflare (složka worker/).
+     Otevření portálu = 1 přístup, obnovení stejné karty se nepočítá.
+     Když služba neodpoví, počítadlo zůstane skryté.                */
+  (async function() {
+    const API = 'https://kefa-portal-counter.kefalin.workers.dev';
+    const KEY = 'portal-visit-counted';
+    if (location.hostname !== 'kladivoun.github.io') return;   // lokální kopie se nepočítá
+    try {
+      const counted = sessionStorage.getItem(KEY);
+      const r = await fetch(API + (counted ? '/count' : '/hit'), { method: counted ? 'GET' : 'POST' });
+      if (!r.ok) return;
+      const { count } = await r.json();
+      if (!Number.isInteger(count)) return;
+      sessionStorage.setItem(KEY, '1');
+      const el = document.getElementById('visits');
+      el.textContent = ' · přístupy: ' + count.toLocaleString('cs-CZ');
+      el.hidden = false;
+    } catch { /* služba je nedostupná */ }
   })();
 </script>
 
