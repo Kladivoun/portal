@@ -194,6 +194,17 @@
     font-size: .8rem;
     opacity: .6;
   }
+  .app-footer .eye {
+    width: 15px;
+    height: 15px;
+    margin-right: 4px;
+    vertical-align: -3px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
   /* === RESPONZIVITA ====================================== */
   @media (max-width: 640px) {
@@ -238,7 +249,7 @@
   <nav class="tiles" id="tiles" aria-label="Sekce portálu"></nav>
 
   <footer class="app-footer">
-    (c) 2026 KeCl v1.14<span id="visits" hidden></span>
+    © 2026 KeCl · v1.15<span id="visits" hidden> · <svg class="eye" viewBox="0 0 24 24" role="img" aria-label="Počet návštěv"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="visitCount"></span></span>
   </footer>
 
 </div>
@@ -364,9 +375,8 @@
       const { count } = await r.json();
       if (!Number.isInteger(count)) return;
       sessionStorage.setItem(KEY, '1');
-      const el = document.getElementById('visits');
-      el.textContent = ' · přístupy: ' + count.toLocaleString('cs-CZ');
-      el.hidden = false;
+      document.getElementById('visitCount').textContent = count.toLocaleString('cs-CZ');
+      document.getElementById('visits').hidden = false;
     } catch { /* služba je nedostupná */ }
   })();
 </script>
